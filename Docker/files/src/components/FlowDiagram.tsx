@@ -307,12 +307,12 @@ const DateRangeSelector: React.FC<{
                 onClick={() => { onSelect(p); setIsOpen(false); }}
                 className={`px-3 py-2 text-sm rounded-[4px] cursor-pointer hover:bg-gray-50 dark:hover:bg-[#353535] ${value === p ? 'bg-[#F4F4F4] dark:bg-[#353535] font-bold text-[#474D22] dark:text-white' : 'text-gray-600 dark:text-gray-300'}`}
               >
-                {t(p.toLowerCase().replace(/\b\w/g, char => char.toUpperCase()) as any)}
+               {t(p.toLowerCase().replace(/ /g, '_') as any)}
               </div>
             ))}
           </div>
           <div className="border-t border-gray-100 dark:border-[#393939] my-2"></div>
-          <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-2 py-2">{t('custom range')}</div>
+          <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-2 py-2">{t('custom_range').replace(/_/g, ' ')}</div>
           <div className="px-2 pb-2 space-y-3">
             <div className="flex flex-col gap-1">
               <label className="text-[9px] text-gray-400 uppercase font-bold">From</label>
@@ -497,7 +497,7 @@ const FlowDiagram: React.FC<FlowDiagramProps> = ({
             {/* New Date Range Selector */}
             {filters.dateRange && onFilterChange.setDateRange && (
               <DateRangeSelector
-                label={t('date range')}
+                label={t('date_range')}
                 value={filters.dateRange}
                 onSelect={onFilterChange.setDateRange}
               />
@@ -583,19 +583,19 @@ const FlowDiagram: React.FC<FlowDiagramProps> = ({
           {/* Column 1: Inbound Sources */}
           <div className="flex flex-col gap-4 flex-shrink-0 z-10 justify-center h-[480px]">
             <SourceNode
-              label={t('sftp upload')}
+              label={t('sftp_upload')}
               totalValue={sftpMetrics.total}
               effectiveValue={sftpMetrics.effective}
               icon={<Archive size={16} />}
             />
             <SourceNode
-              label={t('email gateway')}
+              label={t('email_gateway')}
               totalValue={emailMetrics.total}
               effectiveValue={emailMetrics.effective}
               icon={<Mail size={16} />}
             />
             <SourceNode
-              label={t('api interface')}
+              label={t('api_interface')}
               totalValue={apiMetrics.total}
               effectiveValue={apiMetrics.effective}
               icon={<Zap size={16} />}

@@ -233,7 +233,7 @@ const DebtorsInvoice: React.FC = () => {
                   >
                     <option value="">{t('all')}</option>
                     {Object.values(ChannelType).filter(c => c !== ChannelType.EDI).map(c => (
-                      <option key={c} value={c}>{c.toUpperCase()}</option>
+                      <option key={c} value={c}>{c}</option>
                     ))}
                   </select>
                 </div>
