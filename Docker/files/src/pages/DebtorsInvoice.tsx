@@ -186,7 +186,7 @@ const DebtorsInvoice: React.FC = () => {
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('company')}</span>
+                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('customer_name')}</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
                     placeholder="Filter..."
@@ -196,7 +196,7 @@ const DebtorsInvoice: React.FC = () => {
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('customer_name')}</span>
+                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('assigned_to')}</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
                     placeholder="Filter..."
@@ -233,7 +233,7 @@ const DebtorsInvoice: React.FC = () => {
                   >
                     <option value="">{t('all')}</option>
                     {Object.values(ChannelType).filter(c => c !== ChannelType.EDI).map(c => (
-                      <option key={c} value={c}>{c}</option>
+                      <option key={c} value={c}>{c.toUpperCase()}</option>
                     ))}
                   </select>
                 </div>
@@ -246,10 +246,10 @@ const DebtorsInvoice: React.FC = () => {
                     onChange={(e) => handleFilterChange('status', e.target.value)}
                   >
                     <option value="">{t('all')}</option>
-                    <option value="completed">{t('status_completed')}</option>
-                    <option value="sendable">{t('status_sendable')}</option>
-                    <option value="failed">{t('status_failed')}</option>
-                    <option value="rejected">{t('status_rejected')}</option>
+                    <option value="completed">{t('status_completed').toUpperCase()}</option>
+                    <option value="sendable">{t('status_sendable').toUpperCase()}</option>
+                    <option value="failed">{t('status_failed').toUpperCase()}</option>
+                    <option value="rejected">{t('status_rejected').toUpperCase()}</option>
                   </select>
                 </div>
               </Th>

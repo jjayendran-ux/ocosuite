@@ -2,9 +2,7 @@ export enum ChannelType {
   EMAIL = 'eMail',
   EBILL = 'eBill',
   PRINT = 'Print',
-  EPOST = 'ePost',
-  SFTP = 'SFTP',
-  API = 'API'
+  EDI ='EDI'
 }
 
 export enum TransactionStatus {
